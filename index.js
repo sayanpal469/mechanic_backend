@@ -110,6 +110,10 @@ app.use("/api/master/project_manager", projectManagerRoutes);
 app.use("/api/master/store_manager", storeManagerRoutes);
 app.use("/api/master/account_manager", AccountManagerRoutes);
 
+app.use("/", (req, res) => {
+  res.status(200).json({ message: "Welcome to the API" });
+});
+
 // Initialize database connection
 connection();
 
