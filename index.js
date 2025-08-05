@@ -40,7 +40,13 @@ dotenv.config();
 
 const app = express();
 app.use(express.json());
-app.use(cors()); // Enable CORS for all routes
+const corsOptions = {
+  origin: ["http://localhost:5173", "https://www.devifai.website"], // Allow both frontend dev and prod
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+  credentials: true, // If you're using cookies or auth headers
+};
+
+app.use(cors(corsOptions));
 app.use(express.urlencoded({ extended: true })); // To parse URL-encoded bodies
 
 app.use("/api/master/super/admin", adminRoutes);

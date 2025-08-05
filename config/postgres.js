@@ -31,7 +31,8 @@ const connection = async () => {
     await sequelize.authenticate();
     console.log("✅ Database connected successfully.");
   } catch (error) {
-    console.error("❌ Unable to connect to the database:", error);
+    console.error("❌ Unable to connect to the database:", error.message
+    );
   }
 };
 
